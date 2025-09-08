@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="systray_icon" owl="1">
+        <div t-att-style="'position: relative; display: inline-block;'">
+            <i
+                class="fa fa-qrcode"
+                title="My Custom Icon"
+                t-on-click="toggleBox"
+                style="cursor: pointer; font-size: 22px; margin: 10px; color: white;"/>
+            <t t-if="state.showBox">
+                <div t-att-style="
+                    'position: absolute;
+                     top: 100%;
+                     left: -200%;
+                     background: white;
+                     border: 1px solid #ccc;
+                     border-radius: 6px;
+                     margin-top: 5px;
+                     z-index: 9999;
+                     padding:10px;
+                     min-width: 250px;'
+                ">
+                    <input
+                        class="form-control mb-2 mt-2"
+                        type="text"
+                        placeholder="Enter text..."
+                        t-on-input="onInputChange"
+                        t-att-value="state.inputText"/>
+                    <img
+                        t-if="state.imageData"
+                        t-att-src="'data:image/png;base64,' + state.imageData"
+                        style="width: 100%; height: auto; display: block; margin-bottom: 10px;"/>
+                    <div style="display: flex; justify-content: space-between; gap: 5px;">
+                        <button
+                            class="btn btn-primary"
+                            type="button"
+                            t-on-click="onGenerate">Generate</button>
+                        <button
+                                 t-if="state.inputText"
+                            class="btn btn-warning"
+                            type="button"
+                            t-on-click="onReset">Reset</button>
+                        <button
+                             t-if="state.imageData"
+                             class="btn btn-success"
+                            type="button"
+                            t-on-click="onDownload">Download</button>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
+
